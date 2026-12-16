@@ -1,4 +1,4 @@
-YM+ Studio 0.2.1 — независимый проект для Windows x64.
+YM+ Studio 0.3.0 — независимый проект для Windows x64.
 
 Загрузчик PulseSync скачивается по выбору пользователя из официального релиза на GitHub.
 PulseSync © правообладатели PulseSync. Условия для Windows

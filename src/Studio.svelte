@@ -1,4 +1,7 @@
 <script lang="ts">
+ import Library from './Library.svelte'
+ import {ListMusic} from './icons'
+ let library=false
  import { onMount } from 'svelte'
  import {defaults,bounds,families,fonts,fontRule,lyrics,looks,normalize,pack,saved,glassStyle} from './theme'
  import {scenes,sleeve} from './art'
@@ -54,7 +57,8 @@
  }
  function advance(n:number){position=(position+n+lines.length)%lines.length}
  function key(e:KeyboardEvent){
-   if(e.ctrlKey&&e.shiftKey&&e.code==='KeyE'){open=!open;e.preventDefault();e.stopPropagation()}
+   if(library)return
+   if(e.ctrlKey&&e.shiftKey&&e.code==='KeyE'){if(live)open=!open;else compact=!compact;e.preventDefault();e.stopPropagation()}
    else if(live&&open&&e.key==='Escape'){open=false;e.stopPropagation()}
  }
  onMount(()=>{
@@ -78,11 +82,14 @@
 {#if live && !open}
  <button class="launch" on:click={()=>open=true} title="YM+ • Ctrl + Shift + E"><AudioLines size={17}/> YM+</button>
 {/if}
-{#if open}
+{#if library}
+<Library {t} {live} leave={()=>library=false}/>
+{:else if open}
 <div class="studio" class:live class:compact style:--accent={t.accent}>
  <input hidden type="file" bind:this={upload} on:change={load}/>
  <header>
   <div class="brand"><i><AudioLines size={22} strokeWidth={2.6}/></i> YM+ <span>Студия</span></div>
+  <button class="openLibrary" title="Медиатека" on:click={()=>{playing=false;library=true}}><ListMusic/><span>Медиатека</span></button>
   <div class="spacer"></div><small class="status">{status}</small>
   <button title="Отменить" disabled={!undo.length} on:click={()=>back()}><Undo2/></button>
   <button title="Повторить" disabled={!redo.length} on:click={()=>back(true)}><Redo2/></button>
@@ -155,7 +162,7 @@
     <button class="pair toggle" role="switch" aria-checked={t[k]} on:click={()=>set({[k]:!t[k]})}>{name}<i></i></button>
    {/each}
   </main>
-  <footer><button on:click={()=>{set({...defaults});toast('Настройки сброшены. Можно отменить')}}><RotateCcw/> Сбросить тему</button><small>{live?'Ctrl + Shift + E':'YM+  0.2'}</small></footer>
+  <footer><button on:click={()=>{set({...defaults});toast('Настройки сброшены. Можно отменить')}}><RotateCcw/> Сбросить тему</button>{#if live}<button on:click={()=>library=true}><ListMusic/>Медиатека</button>{:else}<small>YM+  0.3</small>{/if}</footer>
  </aside>
  {/if}
  {#if notice||loading}<div class="toast" role="status">{loading?'Загрузка…':notice}</div>{/if}

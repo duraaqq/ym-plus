@@ -58,6 +58,7 @@ fn archive(root: &Path) -> io::Result<PathBuf> {
     if meta != DATA[0].1
         && meta != include_bytes!("legacy.json")
         && meta != include_bytes!("v020.json")
+        && meta != include_bytes!("v021.json")
     {
         return Err(other("Обнаружена другая версия или изменённый манифест. Сохрани её отдельно перед установкой."));
     }
@@ -104,7 +105,7 @@ fn dialog(msg: &str, flags: u32) -> i32 {
         MessageBoxW(
             0,
             wide(msg).as_ptr(),
-            wide("YM+ Студия  •  0.2.1").as_ptr(),
+            wide("YM+ Студия  •  0.3.0").as_ptr(),
             flags,
         )
     }
@@ -140,7 +141,7 @@ fn pulse_active() -> bool {
     running(&["PulseSync.exe", "pulsesync-app.exe", "pulsesync-client.exe"])
 }
 fn cache() -> io::Result<PathBuf> {
-    Ok(local()?.join("YMPlus").join("downloads").join("0.2.1"))
+    Ok(local()?.join("YMPlus").join("downloads").join("0.3.0"))
 }
 fn open(path: &Path) -> io::Result<()> {
     std::process::Command::new(system()?.join("explorer.exe"))
@@ -151,7 +152,7 @@ fn open(path: &Path) -> io::Result<()> {
 fn action(win: isize, id: usize) -> io::Result<()> {
     match id {
         3 | 5 => {
-            let dir = local()?.join("YMPlus").join("0.2.1");
+            let dir = local()?.join("YMPlus").join("0.3.0");
             fs::create_dir_all(&dir)?;
             let (name, bytes): (&str, &[u8]) = if id == 3 {
                 ("YM-Studio.html", PREVIEW)

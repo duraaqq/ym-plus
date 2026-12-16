@@ -16,5 +16,5 @@ fs.writeFileSync('build/YM-Studio.html','<!doctype html><html lang="ru"><meta ch
 fs.writeFileSync(out+'script.js',await bundle('addon'))
 fs.writeFileSync(out+'script.css','/* YM+ Studio UI styles are scoped in a ShadowRoot. */')
 const meta=JSON.parse(fs.readFileSync('legacy.json','utf8'))
-fs.writeFileSync(out+'metadata.json',JSON.stringify({...meta,version:'0.2.1'},null,2))
+fs.writeFileSync(out+'metadata.json',JSON.stringify({...meta,description:'Медиатека, обои, шрифты и тексты песен. Ctrl + Shift + E',version:'0.3.0'},null,2))
 fs.copyFileSync('NOTICE.txt',out+'NOTICE.txt')

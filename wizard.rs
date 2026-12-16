@@ -227,7 +227,7 @@ pub fn run() -> io::Result<()> {
         let win = CreateWindowExW(
             0,
             class.as_ptr(),
-            wide("YM+   •   Установка   /   0.2.1").as_ptr(),
+            wide("YM+   •   Установка   /   0.3.0").as_ptr(),
             0x00ca0000,
             (GetSystemMetrics(0) - width) / 2,
             (GetSystemMetrics(1) - height) / 2,
@@ -325,8 +325,8 @@ pub fn run() -> io::Result<()> {
                 !pulse,
             ),
             (
-                "YM+ Design Studio   /   0.2.1",
-                "Обои, шрифты, тексты и вертикальный режим. Копия при замене.",
+                "YM+ Design Studio   /   0.3.0",
+                "Медиатека, тексты, темы и вертикальный режим. Копия при замене.",
                 true,
             ),
         ];
@@ -348,7 +348,7 @@ pub fn run() -> io::Result<()> {
         add(5, "Лицензии", 28, 330, 116, 32, small);
         add(6, "Папка загрузок", 154, 330, 157, 32, small);
         add(4, "Убрать редактор", 321, 330, 220, 32, small);
-        add(3, "Предпросмотр", 28, 382, 189, 44, regular);
+        add(3, "Открыть без установки", 28, 382, 189, 44, small);
         let go = add(1, "Установить выбранное", 228, 382, 313, 44, bold);
         if cfg!(test) {
             for i in [1, 3, 4, 5, 6, 10, 11, 20, 21, 30, 31, 40] {

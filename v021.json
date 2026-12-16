@@ -1,0 +1,26 @@
+{
+  "id": "ym-plus-studio",
+  "name": "YM+ Студия",
+  "description": "Обои, шрифты, стекло и вертикальный плеер. Ctrl + Shift + E",
+  "version": "0.2.1",
+  "author": "YM+ Studio",
+  "type": "web-addon",
+  "image": "",
+  "banner": "",
+  "libraryLogo": "",
+  "css": "script.css",
+  "script": "script.js",
+  "tags": [
+    "theme"
+  ],
+  "dependencies": [],
+  "allowedUrls": [],
+  "supportedVersions": [],
+  "requirements": {
+    "minHostApi": 1,
+    "capabilities": [
+      "lifecycle-v1"
+    ]
+  },
+  "cssScope": "addon"
+}
