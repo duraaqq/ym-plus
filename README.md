@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/duraaqq/ym-plus/releases/download/v0.3.0/YM-Plus-Setup.exe"><img src="docs/windows.svg" width="244" alt="Скачать для Windows"></a>
+  <a href="#build"><img src="docs/windows.svg" width="244" alt="Собрать для Windows"></a>
   &nbsp;
-  <a href="https://github.com/duraaqq/ym-plus/releases/download/v0.3.0/YM-Studio.html"><img src="docs/html.svg" width="262" alt="Открыть без установки"></a>
+  <a href="#build"><img src="docs/html.svg" width="262" alt="Собрать HTML-версию"></a>
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   <a href="#library">Медиатека</a>　·　
   <a href="#themes">Темы</a>　·　
   <a href="#lyrics">Текст песни</a>　·　
-  <a href="https://github.com/duraaqq/ym-plus/releases/tag/v0.3.0">Релиз 0.3.0</a>
+  <a href="#build">Сборка 0.3.0</a>
 </p>
 
 **YM+ Студия** объединяет локальный плеер и редактор оформления Яндекс Музыки. Подбери обои и шрифт, добавь трек с компьютера и отметь, когда должна загораться каждая строка. Весь редактор и плеер помещаются в один HTML-файл.
@@ -25,11 +25,11 @@
 
 | Попробовать за минуту | Встроить в Яндекс Музыку |
 | --- | --- |
-| Скачай [YM-Studio.html](https://github.com/duraaqq/ym-plus/releases/download/v0.3.0/YM-Studio.html) и открой в Edge или Chrome. Перейди в **Медиатеку → Попробовать на трёх примерах**. Первая запись готова к воспроизведению. | Запусти [YM-Plus-Setup.exe](https://github.com/duraaqq/ym-plus/releases/download/v0.3.0/YM-Plus-Setup.exe). Отметь редактор и при необходимости загрузчик PulseSync. Заверши установку мода в PulseSync, включи **YM+ Студия** и перезапусти Музыку. |
+| После [сборки](#build) открой `build/YM-Studio.html` в Edge или Chrome. Перейди в **Медиатеку → Попробовать на трёх примерах**. Первая запись готова к воспроизведению. | После [сборки](#build) запусти `YM-Plus-Setup.exe`. Отметь редактор и при необходимости загрузчик PulseSync. Заверши установку мода в PulseSync, включи **YM+ Студия** и перезапусти Музыку. |
 | Работает без сети и без аккаунта. Эту же версию можно открыть кнопкой **Открыть без установки** в мастере. | Для панели нажми <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> или кнопку **YM+**. Нужен PulseSync с поддержкой WebHost v1. |
 
 > [!IMPORTANT]
-> Это предварительный выпуск для Windows x64. Проверены автономная медиатека и установщик. Совместимость с запущенным клиентом ещё не проверена. Оформление опирается на стили версии 5.130.1. EXE без цифровой подписи. [Сверить SHA-256](https://github.com/duraaqq/ym-plus/releases/download/v0.3.0/SHA256SUMS.txt).
+> Версия 0.3.0 для Windows x64 доступна в исходниках. Готовые файлы этого выпуска пока не опубликованы. Проверены автономная медиатека и установщик. Совместимость с запущенным клиентом ещё не проверена. Оформление опирается на стили версии 5.130.1. EXE без цифровой подписи.
 
 <a id="library"></a>
 ## Своя медиатека
@@ -107,23 +107,30 @@
 
 </details>
 
-<details>
-<summary><b>Сборка и тестирование</b></summary>
+<a id="build"></a>
+## Сборка 0.3.0
 
-На Windows x64 потребуются Rust stable, Node.js 20.18+ и npm.
+Скачай [исходники](https://github.com/duraaqq/ym-plus/archive/refs/heads/main.zip), распакуй архив и открой PowerShell в папке с `package.json`.
+
+**Автономный плеер** требует Node.js 20.18+ и npm только на этапе сборки.
 
 ```powershell
 npm.cmd ci --ignore-scripts
 npm.cmd run build
 node tests/lyrics.mjs
+```
+
+Открой `build/YM-Studio.html` в Edge или Chrome. Для автономного плеера этого достаточно.
+
+**Установщик Windows x64** собирается после плеера. Потребуется Rust stable с настроенным компоновщиком.
+
+```powershell
 rustc --edition 2021 --test setup.rs -o qa.exe
 .\qa.exe
 rustc --edition 2021 -C opt-level=s -C strip=symbols -C panic=abort setup.rs -o YM-Plus-Setup.exe
 ```
 
 Дополнительный тест `.\qa.exe --ignored download_check` загружает и проверяет дистрибутив PulseSync без запуска. Тест `official_files` ожидает файл официального загрузчика в папке `verify`.
-
-</details>
 
 ---
 
