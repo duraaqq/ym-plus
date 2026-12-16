@@ -1,0 +1,12 @@
+{
+  "name":"ym-plus",
+  "version":"0.2.1",
+  "private":true,
+  "scripts":{"build":"node build.mjs"},
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "lucide-svelte": "^0.468.0",
+    "svelte": "^5.43.14",
+    "typescript": "^5.9.3"
+  }
+}
